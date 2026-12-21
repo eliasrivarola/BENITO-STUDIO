@@ -24,7 +24,7 @@ Reglas:
 - **Diferencial:** es arquitecta; piensa cada obra según proporción, escala y luz.
 - **Tono:** cercano, sensible, habla del problema del cliente. Ej.: "Sentís que a tu casa le falta algo y no sabés qué es? (no, no es decoración)". Tuteo/voseo argentino en español.
 - **Contacto:** WhatsApp +54 9 3571 69-0867 (para links: `https://wa.me/5493571690867`) · Mail josefinabenito97@gmail.com · Instagram @benito.estudio
-- **Dominio:** benitoestudio.com (dominio final). Usarlo como URL base en metadatos, Open Graph y sitemap, dejándolo en una variable de entorno para poder cambiarlo.
+- **Dominio:** benitoestudio.com (dominio final; la versión principal es www.benitoestudio.com, la dirección sin www redirige ahí). Usarlo como URL base en metadatos, Open Graph y sitemap, dejándolo en una variable de entorno para poder cambiarlo.
 
 ## Contexto del negocio
 Información para entender a quién le habla el sitio y qué tiene que lograr. Sirve para decidir textos, secciones y prioridades.

@@ -5,7 +5,7 @@ export const site = {
   name: "Benito Estudio",
   artist: "Josefina Benito",
   /** Dominio (pendiente de compra): se cambia con la variable NEXT_PUBLIC_SITE_URL */
-  url: process.env.NEXT_PUBLIC_SITE_URL ?? "https://benitoestudio.com",
+  url: process.env.NEXT_PUBLIC_SITE_URL ?? "https://www.benitoestudio.com",
   /** Número en formato internacional, solo dígitos: 54 9 351 XXX XXXX */
   whatsapp: "5493571690867",
   whatsappDisplay: "+54 9 3571 69-0867",
