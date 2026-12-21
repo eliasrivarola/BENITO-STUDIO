@@ -1,0 +1,29 @@
+.head {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  column-gap: var(--gutter);
+  row-gap: clamp(1.5rem, 3vw, 2.5rem);
+  margin-bottom: 3rem;
+  align-items: end;
+}
+.title {
+  grid-column: 1 / span 8;
+}
+.aside {
+  grid-column: 9 / -1;
+}
+.left .title {
+  grid-column: 1 / span 10;
+}
+.left .aside {
+  grid-column: 1 / span 6;
+}
+
+@media (max-width: 899.98px) {
+  .title,
+  .aside,
+  .left .title,
+  .left .aside {
+    grid-column: 1 / -1;
+  }
+}

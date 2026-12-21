@@ -1,0 +1,102 @@
+.top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 1.5rem;
+}
+.arrows {
+  display: flex;
+  gap: 0.5rem;
+}
+.arrows button {
+  width: 46px;
+  height: 46px;
+  border: 1px solid var(--c-line);
+  border-radius: 50%;
+  transition:
+    background-color 0.4s,
+    color 0.4s,
+    opacity 0.3s;
+}
+.arrows button:hover:not(:disabled) {
+  background: var(--c-ink);
+  color: var(--c-paper);
+}
+.arrows button:disabled {
+  opacity: 0.3;
+}
+
+.viewport {
+  overflow: hidden;
+  padding-inline: max(var(--gutter), calc((100vw - var(--max)) / 2 + var(--gutter)));
+  cursor: grab;
+}
+.viewport:active {
+  cursor: grabbing;
+}
+.track {
+  --h: clamp(340px, 60vh, 600px);
+  display: flex;
+  align-items: flex-start;
+  gap: clamp(0.9rem, 2.5vw, 2.5rem);
+  touch-action: pan-y pinch-zoom;
+}
+.card {
+  flex: none;
+  width: min(calc(var(--h) * var(--ratio)), 82vw);
+}
+.cardBtn {
+  display: block;
+  width: 100%;
+  text-align: left;
+}
+/* la obra se ve entera: el alto sale de su proporción (nunca más que --h) */
+.frame {
+  position: relative;
+  aspect-ratio: var(--ratio);
+  max-height: var(--h);
+  overflow: hidden;
+  background: var(--c-bone);
+}
+.frame img {
+  object-fit: cover;
+  transition: transform 1.4s var(--ease-out);
+  -webkit-user-drag: none;
+}
+@media (hover: hover) {
+  .cardBtn:hover .frame img {
+    transform: scale(1.04);
+  }
+}
+.caption {
+  display: grid;
+  grid-template-columns: 1fr;
+  align-items: baseline;
+  padding-top: 1rem;
+}
+.caption h3 {
+  font-size: clamp(1.4rem, 1.1rem + 1vw, 2rem);
+}
+
+.progress {
+  position: relative;
+  height: 1px;
+  background: var(--c-line);
+  margin-top: 1.5rem;
+}
+.progress span {
+  position: absolute;
+  inset: 0;
+  background: var(--c-ink);
+  transform-origin: left;
+  transition: transform 0.3s linear;
+}
+
+@media (max-width: 899.98px) {
+  .arrows {
+    display: none;
+  }
+  .track {
+    --h: min(108vw, 470px);
+  }
+}

@@ -1,0 +1,94 @@
+.intro {
+  display: none;
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  background: var(--c-paper);
+  color: var(--c-ink);
+  overflow: hidden;
+  will-change: transform;
+  /* failsafe: si el JS no carga, la intro se oculta sola */
+  animation: intro-failsafe 0.01s 3.5s forwards;
+}
+:global(html[data-intro="playing"]) .intro {
+  display: block;
+}
+/* vista previa dentro de un recuadro (página /logo) */
+.preview {
+  display: block;
+  position: absolute;
+  animation: none;
+}
+@keyframes intro-failsafe {
+  to {
+    visibility: hidden;
+    pointer-events: none;
+  }
+}
+
+.bar {
+  position: absolute;
+  left: var(--gutter);
+  right: var(--gutter);
+  top: 78%;
+}
+.line {
+  height: 1px;
+  background: currentColor;
+  transform-origin: left center;
+  transform: scaleX(0);
+}
+.counter {
+  position: absolute;
+  left: 0;
+  bottom: 0.9rem;
+  font-size: var(--fs-xs);
+  letter-spacing: 0.2em;
+  font-variant-numeric: tabular-nums;
+}
+
+.center {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(1.25rem, 3vw, 2.5rem);
+}
+.mark {
+  width: clamp(180px, 34vw, 520px);
+  height: auto;
+  overflow: visible;
+}
+.preview .mark {
+  width: min(60%, 360px);
+}
+.stroke {
+  fill: none;
+  stroke: #fff; /* blanco = visible dentro de la máscara */
+  stroke-width: 70;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+}
+
+.name {
+  display: flex;
+  font-family: var(--f-sans);
+  font-weight: 400;
+  font-size: clamp(0.85rem, 0.6rem + 1vw, 1.3rem);
+  letter-spacing: var(--track-logo);
+  text-transform: lowercase;
+  line-height: 1;
+  margin-right: calc(var(--track-logo) * -1);
+}
+.maskChar {
+  display: inline-block;
+  overflow: hidden;
+  padding-block: 0.1em;
+}
+.char {
+  display: inline-block;
+}

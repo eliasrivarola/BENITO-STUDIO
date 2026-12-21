@@ -1,0 +1,84 @@
+/* filas en gris claro; se oscurecen al pasar el mouse */
+.list {
+  margin-top: 1.5rem;
+}
+.row {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) auto;
+  align-items: center;
+  gap: var(--gutter);
+  padding-block: clamp(1.25rem, 2.5vw, 2rem);
+  border-top: 1px solid var(--c-line);
+  color: #b9ad9e;
+  transition: color 0.5s var(--ease-out);
+}
+li:last-child .row {
+  border-bottom: 1px solid var(--c-line);
+}
+.name {
+  font-size: clamp(2.2rem, 1.2rem + 3.6vw, 5.4rem);
+  line-height: 1;
+}
+.phrase {
+  color: var(--c-ink-soft);
+  max-width: 30ch;
+  opacity: 0;
+  transform: translateY(8px);
+  transition:
+    opacity 0.5s var(--ease-out),
+    transform 0.5s var(--ease-out);
+}
+.thumbs {
+  display: flex;
+  gap: 0.5rem;
+}
+.thumb {
+  position: relative;
+  width: clamp(64px, 7vw, 120px);
+  aspect-ratio: 4 / 5;
+  overflow: hidden;
+  background: var(--c-sand);
+  opacity: 0;
+  transform: translateX(-24px);
+  transition:
+    opacity 0.6s var(--ease-out),
+    transform 0.8s var(--ease-out);
+}
+.thumb img {
+  object-fit: cover;
+}
+
+@media (hover: hover) {
+  .row:hover {
+    color: var(--c-ink);
+  }
+  .row:hover .phrase {
+    opacity: 1;
+    transform: none;
+  }
+  .row:hover .thumb {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* Celular y pantallas táctiles: todo visible */
+@media (hover: none), (max-width: 899.98px) {
+  .row {
+    grid-template-columns: 1fr;
+    color: var(--c-ink);
+    row-gap: 0.75rem;
+  }
+  .phrase,
+  .thumb {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.cta {
+  display: block;
+  margin-top: 0.75rem;
+  color: var(--c-ink);
+}

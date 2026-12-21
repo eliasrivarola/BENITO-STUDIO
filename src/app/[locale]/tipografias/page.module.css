@@ -1,0 +1,73 @@
+.main {
+  padding: calc(var(--header-h) + 3rem) var(--gutter) 6rem;
+  max-width: var(--max);
+  margin-inline: auto;
+}
+.intro {
+  font-size: var(--fs-xs);
+  letter-spacing: var(--track-label);
+  text-transform: uppercase;
+  margin-bottom: 3rem;
+}
+.combo {
+  padding-block: 4rem;
+  border-top: 1px solid var(--c-line);
+}
+.head {
+  display: flex;
+  gap: 1.5rem;
+  font-size: var(--fs-xs);
+  letter-spacing: var(--track-label);
+  text-transform: uppercase;
+  color: var(--c-muted);
+  margin-bottom: 2.5rem;
+}
+.logo {
+  font-size: 1rem;
+  letter-spacing: 0.42em;
+  margin-bottom: 2rem;
+}
+.display {
+  font-weight: 300;
+  font-size: clamp(2.6rem, 1rem + 6vw, 7rem);
+  line-height: 0.98;
+  letter-spacing: -0.02em;
+  max-width: 14ch;
+}
+.h3 {
+  font-weight: 300;
+  font-size: clamp(1.5rem, 1rem + 2vw, 2.8rem);
+  line-height: 1.1;
+  margin-top: 2rem;
+  max-width: 24ch;
+}
+.row {
+  display: grid;
+  grid-template-columns: 1fr 2fr;
+  gap: 2rem;
+  margin-top: 2.5rem;
+}
+.nav {
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+  font-size: var(--fs-xs);
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+}
+.body {
+  font-weight: 300;
+  font-size: var(--fs-lg);
+  line-height: 1.55;
+  max-width: 46ch;
+}
+.note {
+  margin-top: 2rem;
+  font-size: var(--fs-sm);
+  color: var(--c-muted);
+}
+@media (max-width: 899.98px) {
+  .row {
+    grid-template-columns: 1fr;
+  }
+}

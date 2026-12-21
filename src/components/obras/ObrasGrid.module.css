@@ -1,0 +1,129 @@
+.filterBar {
+  margin-bottom: 3rem;
+}
+.filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+}
+.filter {
+  padding: 1em 1.6em;
+  font-size: var(--fs-sm);
+  border: 1px solid var(--c-line);
+  border-radius: 999px;
+  transition:
+    background-color 0.4s,
+    color 0.4s,
+    border-color 0.4s;
+}
+.filter sup {
+  margin-left: 0.4em;
+  font-size: 0.75em;
+  opacity: 0.55;
+  letter-spacing: 0.05em;
+}
+.filter:hover {
+  border-color: var(--c-ink);
+}
+.filterOn {
+  background: var(--c-ink);
+  color: var(--c-paper);
+  border-color: var(--c-ink);
+}
+.description {
+  margin-top: 1.25rem;
+  max-width: 52ch;
+  color: var(--c-ink-soft);
+  font-size: var(--fs-lg);
+  animation: desc-in 0.6s var(--ease-out);
+}
+@keyframes desc-in {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+}
+
+/* Grilla editorial: 3 columnas, la del medio desplazada (asimetría controlada) */
+.grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 3.5rem var(--gutter);
+  align-items: start;
+}
+.card:nth-child(3n + 2) {
+  margin-top: 4rem;
+}
+.cardBtn {
+  display: block;
+  width: 100%;
+  text-align: left;
+}
+.frame {
+  position: relative;
+  aspect-ratio: 3 / 4;
+  overflow: hidden;
+  background: var(--c-bone);
+}
+.frame img {
+  object-fit: cover;
+  transition: transform 1.2s var(--ease-out);
+}
+.view {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  translate: -50% -50%;
+  padding: 0.9em 1.4em;
+  background: var(--c-paper);
+  border-radius: 999px;
+  opacity: 0;
+  transition: opacity 0.4s var(--ease-out);
+}
+@media (hover: hover) {
+  .cardBtn:hover .frame img {
+    transform: scale(1.03);
+  }
+  .cardBtn:hover .view,
+  .cardBtn:focus-visible .view {
+    opacity: 1;
+  }
+}
+.caption {
+  display: grid;
+  grid-template-columns: 1fr;
+  row-gap: 0.25rem;
+  align-items: baseline;
+  padding-top: 1rem;
+}
+.title {
+  font-size: clamp(1.3rem, 1rem + 0.9vw, 1.9rem);
+  line-height: 1.1;
+}
+.meta {
+  grid-column: 2;
+}
+
+@media (max-width: 899.98px) {
+  /* en celular los filtros pasan a dos renglones, sin cortarse */
+  .filter {
+    padding: 0.85em 1.2em;
+    font-size: var(--fs-xs);
+  }
+  .grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 2.25rem 0.75rem;
+  }
+  .card:nth-child(3n + 2) {
+    margin-top: 0;
+  }
+  .card:nth-child(2n) {
+    margin-top: 2.5rem;
+  }
+  .meta {
+    grid-column: 1;
+  }
+  .view {
+    display: none;
+  }
+}

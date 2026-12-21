@@ -1,0 +1,229 @@
+.skip {
+  position: fixed;
+  left: var(--gutter);
+  top: -100px;
+  z-index: 200;
+  padding: 0.8em 1.2em;
+  background: var(--c-ink);
+  color: var(--c-paper);
+}
+.skip:focus {
+  top: 1rem;
+}
+
+.header {
+  position: fixed;
+  inset: 0 0 auto;
+  z-index: 50;
+  height: var(--header-h);
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  padding-inline: var(--gutter);
+  color: var(--c-ink);
+  transition:
+    transform 0.7s var(--ease-out),
+    background-color 0.5s ease,
+    opacity 0.8s ease;
+}
+/* durante la intro, el menú aparece después con un fundido */
+:global(html[data-intro="playing"]) .header {
+  opacity: 0;
+}
+.header::after {
+  content: "";
+  position: absolute;
+  inset: auto var(--gutter) 0;
+  height: 1px;
+  background: var(--c-line);
+  opacity: 0;
+  transition: opacity 0.5s ease;
+}
+.solid {
+  background: var(--c-paper);
+}
+.solid::after {
+  opacity: 1;
+}
+.hidden {
+  transform: translateY(-100%);
+}
+
+.logo {
+  justify-self: start;
+  font-size: 0.8rem;
+}
+
+.nav ul {
+  display: flex;
+  gap: clamp(1.25rem, 2.2vw, 2.5rem);
+}
+.link {
+  position: relative;
+  padding-block: 0.4em;
+}
+.link::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: var(--track-label);
+  bottom: 0;
+  height: 1px;
+  background: currentColor;
+  transform: scaleX(0);
+  transform-origin: right;
+  transition: transform 0.6s var(--ease-out);
+}
+.active::after,
+.link:hover::after {
+  transform: scaleX(1);
+  transform-origin: left;
+}
+
+.right {
+  justify-self: end;
+  display: flex;
+  align-items: center;
+  gap: 1.4rem;
+}
+.clock {
+  color: var(--c-muted);
+  white-space: nowrap;
+}
+.time {
+  color: var(--c-ink);
+  font-variant-numeric: tabular-nums;
+}
+.lang {
+  display: flex;
+  gap: 0.5em;
+  opacity: 0.7;
+  transition: opacity 0.3s;
+}
+.lang:hover {
+  opacity: 1;
+}
+.langActive {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+/* Botón píldora con círculo y flecha (ref. Flatline) */
+.pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.8em;
+  padding: 0.35em 0.35em 0.35em 1.2em;
+  border: 1px solid var(--c-ink);
+  border-radius: 999px;
+  transition:
+    background-color 0.4s,
+    color 0.4s;
+}
+.pillDot {
+  display: grid;
+  place-items: center;
+  width: 2.2em;
+  height: 2.2em;
+  border-radius: 50%;
+  background: var(--c-ink);
+  color: var(--c-paper);
+  letter-spacing: 0;
+  transition: transform 0.5s var(--ease-out);
+}
+.pill:hover {
+  background: var(--c-ink);
+  color: var(--c-paper);
+}
+.pill:hover .pillDot {
+  background: var(--c-paper);
+  color: var(--c-ink);
+  transform: rotate(-45deg);
+}
+.burger {
+  display: none;
+  padding: 0.5em 0;
+}
+/* sin recuadro al tocarlo (el contorno queda solo para navegación con teclado) */
+.burger:focus:not(:focus-visible) {
+  outline: none;
+}
+
+.menu {
+  position: fixed;
+  inset: 0;
+  z-index: 49;
+  background: var(--c-paper);
+  color: var(--c-ink);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 2.5rem;
+  padding: calc(var(--header-h) + 1.5rem) var(--gutter) calc(2rem + env(safe-area-inset-bottom));
+  overflow-y: auto;
+}
+.menu ul {
+  width: 100%;
+}
+.menu li {
+  overflow: hidden;
+  border-top: 1px solid var(--c-line);
+}
+.menu a {
+  display: flex;
+  align-items: baseline;
+  gap: 1.25rem;
+  padding-block: 1rem;
+}
+.menu li:first-child {
+  border-top: 0;
+}
+.menu li:last-child {
+  border-bottom: 1px solid var(--c-line);
+}
+.menu :global(.serif) {
+  font-size: clamp(2.4rem, 11vw, 3.6rem);
+  line-height: 1.05;
+}
+.menuFoot {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+.menuFoot :global(.btn) {
+  justify-content: center;
+  text-align: center;
+}
+.menuFoot :global(.btn--light) {
+  border: 1px solid var(--c-ink);
+}
+.menuMeta {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 0.75rem;
+}
+
+@media (max-width: 1180px) {
+  .clock {
+    display: none;
+  }
+}
+@media (max-width: 899.98px) {
+  .header {
+    grid-template-columns: 1fr auto;
+  }
+  .nav,
+  .pill {
+    display: none;
+  }
+  .burger {
+    display: block;
+  }
+  .logo {
+    font-size: 0.7rem;
+  }
+  .menu .clock {
+    display: inline;
+  }
+}

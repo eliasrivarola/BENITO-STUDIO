@@ -1,0 +1,105 @@
+.section {
+  position: relative;
+  background: var(--c-bone);
+}
+.sticky {
+  position: sticky;
+  top: 0;
+  overflow: hidden;
+  /* alto según el contenido, con el padding normal de sección: así el espacio
+     con las secciones de arriba y de abajo es el mismo que entre las demás */
+  padding-block: var(--section);
+}
+.track {
+  display: flex;
+  /* el título arranca a la altura de la primera foto (sin hueco arriba) */
+  align-items: flex-start;
+  gap: clamp(3rem, 6vw, 7rem);
+  padding-inline: var(--gutter) 12vw;
+  will-change: transform;
+}
+.intro {
+  flex: none;
+  width: min(36rem, 42vw);
+  display: flex;
+  flex-direction: column;
+  gap: 2rem;
+}
+
+.card {
+  position: relative;
+  flex: none;
+  height: 62svh;
+  width: calc(62svh * var(--ratio));
+  display: flex;
+  flex-direction: column;
+  gap: 0.9rem;
+}
+.low {
+  margin-top: 14svh;
+  height: 52svh;
+  width: calc(52svh * var(--ratio));
+}
+.frame {
+  position: relative;
+  flex: 1;
+  overflow: hidden;
+  background: var(--c-sand);
+}
+.frame img,
+.video {
+  object-fit: cover;
+}
+.video {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+.step {
+  display: flex;
+  align-items: baseline;
+  gap: 0.9rem;
+}
+.stepTitle {
+  font-size: clamp(1.4rem, 1rem + 1vw, 2.1rem);
+  line-height: 1.1;
+}
+
+/* Celular / reduced-motion: lista vertical normal */
+@media (max-width: 899.98px), (prefers-reduced-motion: reduce) {
+  .section {
+    height: auto !important;
+    padding-block: var(--section);
+  }
+  .sticky {
+    position: static;
+    height: auto;
+    overflow: visible;
+    padding-block: 0;
+  }
+  .track {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 3rem;
+    padding-inline: var(--gutter);
+    transform: none !important;
+  }
+  .intro {
+    width: auto;
+  }
+  .card,
+  .low {
+    height: auto;
+    width: auto;
+    margin-top: 0;
+  }
+  .frame {
+    flex: none;
+    aspect-ratio: var(--ratio);
+  }
+  .low {
+    width: 78%;
+    align-self: flex-end;
+  }
+}

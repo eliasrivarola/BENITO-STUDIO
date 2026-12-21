@@ -1,0 +1,172 @@
+/* Estilos compartidos por las páginas internas */
+.section {
+  padding-block: var(--section);
+}
+/* Galería de /obras: pegada al encabezado (el padding de abajo del encabezado ya separa) */
+.section.gallery {
+  padding-top: 0;
+}
+.alt {
+  background: var(--c-bone);
+}
+/* título "Galería" en /obras: grande, en la serif */
+.galleryTitle {
+  font-family: var(--f-serif);
+  font-weight: 300;
+  font-size: clamp(3.4rem, 1rem + 9vw, 10rem);
+  line-height: 0.95;
+  letter-spacing: -0.03em;
+  margin-bottom: 2.5rem;
+}
+
+/* Franja de cierre (link a profesionales, CTA final) */
+.band {
+  border-top: 1px solid var(--c-line);
+}
+.bandInner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center; /* el botón queda centrado verticalmente con el texto */
+  justify-content: space-between;
+  gap: 1.25rem 2rem;
+}
+.bandNext {
+  margin-top: 2rem;
+  padding-top: 2rem;
+  border-top: 1px solid var(--c-line);
+}
+.bandInner :global(.serif) {
+  font-size: clamp(1.4rem, 1rem + 1.4vw, 2.4rem);
+  line-height: 1.15;
+  max-width: 30ch;
+  text-wrap: balance;
+}
+
+/* Sección de contacto de cada página */
+.contact {
+  border-top: 1px solid var(--c-line);
+}
+.contactLabel {
+  text-align: center;
+  margin-bottom: clamp(2rem, 4vw, 3rem);
+}
+
+/* Interiorismo: proyectos pendientes */
+.projects {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--gutter);
+}
+.project {
+  display: flex;
+  flex-direction: column;
+  gap: 0.9rem;
+}
+.projectImg {
+  position: relative;
+  aspect-ratio: 4 / 5;
+  overflow: hidden;
+  background: var(--c-sand);
+}
+.projectImg img {
+  object-fit: cover;
+}
+.seal {
+  margin-top: 3rem;
+  font-size: clamp(1.3rem, 1rem + 1vw, 2rem);
+  font-style: italic;
+  text-wrap: balance;
+}
+
+/* Manifiesto en /estudio */
+.manifesto {
+  font-size: clamp(1.8rem, 1rem + 3vw, 4.4rem);
+  line-height: 1.08;
+  letter-spacing: -0.01em;
+  max-width: 26ch;
+}
+
+/* Profesionales */
+.text {
+  font-size: clamp(1.3rem, 1rem + 1vw, 2rem);
+  line-height: 1.35;
+  max-width: 44ch;
+  margin-bottom: 4rem;
+}
+
+
+/* Interiorismo: para quién es (imagen + frase) */
+.split {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  gap: var(--gutter);
+  align-items: center;
+}
+.splitImage {
+  grid-column: 1 / span 6;
+  position: relative;
+  aspect-ratio: 4 / 5;
+  background: var(--c-sand);
+}
+.fill {
+  position: absolute;
+  inset: 0;
+}
+.fill img {
+  object-fit: cover;
+}
+.splitText {
+  grid-column: 8 / span 5;
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+.statement {
+  font-size: clamp(1.8rem, 1rem + 2.6vw, 3.6rem);
+  line-height: 1.1;
+  text-wrap: balance;
+}
+.badge {
+  display: inline-block;
+  padding: 0.7em 1.1em;
+  border: 1px solid var(--c-ink);
+  border-radius: 999px;
+}
+
+/* Interiorismo: qué incluye */
+.includes li {
+  padding-block: 1.25rem;
+  border-top: 1px solid var(--c-line);
+}
+.includes li:last-child {
+  border-bottom: 1px solid var(--c-line);
+}
+.includes .serif {
+  font-size: clamp(1.4rem, 1rem + 1.4vw, 2.4rem);
+  line-height: 1.15;
+  text-wrap: balance;
+}
+.valor {
+  margin-top: 0.75rem;
+  font-size: clamp(1.4rem, 1rem + 1.4vw, 2.4rem);
+  line-height: 1.15;
+  max-width: 28ch;
+  text-wrap: balance;
+}
+
+@media (max-width: 899.98px) {
+  .splitImage,
+  .splitText {
+    grid-column: 1 / -1;
+  }
+}
+
+@media (max-width: 899.98px) {
+  .projects {
+    grid-template-columns: 1fr;
+  }
+  .bandInner :global(.btn) {
+    width: 100%;
+    justify-content: center;
+  }
+}

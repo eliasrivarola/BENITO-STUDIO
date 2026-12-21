@@ -1,0 +1,81 @@
+.wrap {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+.title {
+  font-size: clamp(3rem, 1rem + 8vw, 10rem);
+  line-height: 0.95;
+  max-width: 12ch;
+  letter-spacing: -0.03em;
+}
+.body {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 100%;
+}
+.text {
+  margin-top: 2rem;
+  margin-inline: auto;
+  max-width: 46ch;
+}
+.note {
+  margin-top: 1.5rem;
+  font-size: clamp(1.3rem, 1rem + 1vw, 2rem);
+  line-height: 1.2;
+  max-width: 30ch;
+  text-wrap: balance;
+}
+.ctas {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 1rem;
+  margin-top: 2.5rem;
+}
+.cta {
+  font-size: var(--fs-sm);
+  padding: 1.4em 2.4em;
+}
+/* segundo botón: mismo peso, contorno en vez de relleno */
+.ctaAlt {
+  border: 1px solid var(--c-ink);
+}
+.channels {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: var(--gutter);
+  width: 100%;
+  margin-top: 4rem;
+  padding-top: 2.5rem;
+  border-top: 1px solid var(--c-line);
+}
+.channels li {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.6rem;
+}
+.channels a {
+  font-size: clamp(1.25rem, 1rem + 0.9vw, 1.9rem);
+  overflow-wrap: anywhere;
+}
+.location {
+  margin-top: 3rem;
+}
+@media (max-width: 899.98px) {
+  .channels {
+    grid-template-columns: 1fr;
+    gap: 2rem;
+  }
+  .ctas {
+    width: 100%;
+    flex-direction: column;
+  }
+  .cta {
+    width: 100%;
+    justify-content: center;
+  }
+}

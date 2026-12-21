@@ -1,0 +1,76 @@
+.manifesto {
+  font-size: clamp(1.8rem, 1rem + 3vw, 4.4rem);
+  line-height: 1.08;
+  letter-spacing: -0.01em;
+  max-width: 26ch;
+  text-wrap: pretty;
+}
+.resumen {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem 2.5rem;
+  margin-top: 3rem;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  gap: var(--gutter);
+  align-items: end;
+}
+.frame {
+  grid-column: 1 / span 6;
+  position: relative;
+  aspect-ratio: 3 / 2;
+  background: var(--c-bone);
+}
+.inner {
+  position: absolute;
+  inset: 0;
+}
+.inner img {
+  object-fit: cover;
+}
+.text {
+  grid-column: 8 / span 5;
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+.p {
+  color: var(--c-ink-soft);
+  font-size: var(--fs-lg);
+  max-width: 42ch;
+}
+.principles {
+  display: grid;
+  gap: 1.25rem;
+  margin-top: 1rem;
+  padding-top: 1.75rem;
+  border-top: 1px solid var(--c-line);
+}
+.principles div {
+  display: grid;
+  grid-template-columns: 9rem 1fr;
+  gap: 1rem;
+  align-items: baseline;
+}
+.principles dt {
+  font-size: 1.6rem;
+  font-style: italic;
+}
+.principles dd {
+  color: var(--c-ink-soft);
+  font-size: var(--fs-sm);
+}
+
+@media (max-width: 899.98px) {
+  .frame,
+  .text {
+    grid-column: 1 / -1;
+  }
+  .principles div {
+    grid-template-columns: 1fr;
+    gap: 0.25rem;
+  }
+}

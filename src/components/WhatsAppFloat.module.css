@@ -1,0 +1,88 @@
+.float {
+  position: fixed;
+  right: max(var(--gutter), env(safe-area-inset-right));
+  bottom: max(var(--gutter), env(safe-area-inset-bottom));
+  z-index: 60;
+  display: flex;
+  align-items: flex-end;
+  gap: 0.75rem;
+  opacity: 0;
+  transform: translateY(16px);
+  pointer-events: none;
+  transition:
+    opacity 0.6s var(--ease-out),
+    transform 0.6s var(--ease-out);
+}
+.visible {
+  opacity: 1;
+  transform: none;
+  pointer-events: auto;
+}
+/* con el menú de celular abierto se esconde (el menú tiene sus propios botones) */
+:global(html.menu-open) .float {
+  opacity: 0;
+  pointer-events: none;
+}
+
+/* Tarjeta */
+.card {
+  position: relative;
+  width: 300px;
+  padding: 1.5rem 1.5rem 1.25rem;
+  background: var(--c-paper);
+  border: 1px solid var(--c-line);
+  display: flex;
+  flex-direction: column;
+  gap: 1.1rem;
+  opacity: 0;
+  transform: translateY(12px);
+  visibility: hidden;
+  transition:
+    opacity 0.5s var(--ease-out),
+    transform 0.6s var(--ease-out),
+    visibility 0s 0.6s;
+}
+.open .card {
+  opacity: 1;
+  transform: none;
+  visibility: visible;
+  transition:
+    opacity 0.5s var(--ease-out),
+    transform 0.6s var(--ease-out),
+    visibility 0s;
+}
+.title {
+  font-size: 1.5rem;
+  line-height: 1.1;
+  padding-right: 1.5rem;
+}
+.cta {
+  align-self: flex-start;
+}
+.close {
+  position: absolute;
+  top: 0.8rem;
+  right: 0.9rem;
+  padding: 0.3rem;
+  color: var(--c-muted);
+}
+
+/* Botón redondo */
+.round {
+  display: grid;
+  place-items: center;
+  width: 56px;
+  height: 56px;
+  flex: none;
+  border-radius: 50%;
+  background: var(--c-ink);
+  color: var(--c-paper);
+  transition: background-color 0.4s;
+}
+.round svg {
+  width: 24px;
+  height: 24px;
+}
+.round:hover {
+  background: var(--c-umber);
+}

@@ -1,0 +1,41 @@
+.footer {
+  background: var(--c-ink);
+  color: var(--c-paper);
+  padding-top: 4rem;
+  overflow: hidden;
+}
+.top,
+.bottom {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 1.25rem;
+}
+.links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: clamp(1rem, 3vw, 2.5rem);
+}
+.links a,
+.top > a {
+  opacity: 0.75;
+  transition: opacity 0.3s;
+}
+.links a:hover,
+.top > a:hover {
+  opacity: 1;
+}
+.big {
+  display: flex;
+  justify-content: center;
+  padding: 4rem var(--gutter);
+  font-size: clamp(0.95rem, 0.7rem + 1.2vw, 1.6rem); /* símbolo ~55–90px */
+}
+.bottom {
+  padding-block: 1.5rem;
+  border-top: 1px solid rgba(244, 239, 231, 0.15);
+}
+.bottom :global(.muted) {
+  color: rgba(244, 239, 231, 0.55);
+}

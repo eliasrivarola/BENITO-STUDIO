@@ -1,0 +1,29 @@
+.section {
+  background: var(--c-bone);
+  padding-block: var(--section);
+}
+.inner {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 1.5rem;
+}
+.title {
+  font-size: clamp(2rem, 1rem + 3.4vw, 4.4rem);
+  line-height: 1.05;
+  max-width: 19ch; /* con text-wrap: balance quedan 3 renglones parejos */
+  text-wrap: balance;
+}
+.text {
+  color: var(--c-ink-soft);
+  font-size: var(--fs-lg);
+  max-width: 40ch;
+  margin-bottom: 0.5rem;
+}
+@media (max-width: 899.98px) {
+  .inner :global(.btn) {
+    width: 100%;
+    justify-content: center;
+  }
+}

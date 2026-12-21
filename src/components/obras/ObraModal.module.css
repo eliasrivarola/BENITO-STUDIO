@@ -1,0 +1,138 @@
+.dialog {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  max-width: none;
+  height: 100%;
+  max-height: none;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: var(--c-paper);
+  color: var(--c-ink);
+  overflow: hidden;
+}
+.dialog::backdrop {
+  background: rgba(20, 18, 16, 0.4);
+}
+
+.inner {
+  display: grid;
+  grid-template-columns: minmax(0, 1.5fr) minmax(320px, 1fr);
+  height: 100%;
+}
+
+.media {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  padding: clamp(1rem, 3vw, 3rem);
+  gap: 1rem;
+  background: var(--c-bone);
+  min-height: 0;
+}
+.imageWrap {
+  position: relative;
+  flex: 1;
+  min-height: 0;
+}
+.image {
+  object-fit: contain;
+}
+.thumbs {
+  display: flex;
+  gap: 0.5rem;
+  justify-content: center;
+}
+.thumb {
+  position: relative;
+  width: 56px;
+  height: 70px;
+  overflow: hidden;
+  opacity: 0.5;
+  transition: opacity 0.3s;
+}
+.thumb img {
+  object-fit: cover;
+}
+.thumbActive,
+.thumb:hover {
+  opacity: 1;
+}
+
+.info {
+  display: flex;
+  flex-direction: column;
+  padding: clamp(1.25rem, 3vw, 3rem);
+  overflow-y: auto;
+}
+.top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: auto;
+  padding-bottom: 2rem;
+}
+.close {
+  padding: 0.6em 0;
+}
+.title {
+  font-size: clamp(2.6rem, 1.5rem + 3vw, 5rem);
+  margin-bottom: 1.25rem;
+}
+.desc {
+  color: var(--c-ink-soft);
+  max-width: 40ch;
+  margin-bottom: 2rem;
+}
+.specs {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1.25rem 1.5rem;
+  padding-block: 1.75rem;
+  border-block: 1px solid var(--c-line);
+}
+.specs dd {
+  margin-top: 0.3rem;
+}
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 1.5rem;
+  margin-top: 2rem;
+}
+.pager {
+  display: flex;
+  justify-content: space-between;
+  margin-top: auto;
+  padding-top: 2.5rem;
+}
+
+@media (max-width: 899.98px) {
+  .inner {
+    grid-template-columns: 1fr;
+    grid-template-rows: 55svh auto;
+    overflow-y: auto;
+    height: 100%;
+  }
+  .info {
+    overflow: visible;
+  }
+  .top {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    padding: 1rem var(--gutter);
+    z-index: 2;
+    background: var(--c-bone);
+  }
+  .media {
+    padding-top: 3.5rem;
+  }
+  .actions :global(.btn) {
+    width: 100%;
+    justify-content: center;
+  }
+}

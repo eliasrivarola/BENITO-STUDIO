@@ -1,0 +1,57 @@
+.intro {
+  /* el header fijo ocupa var(--header-h): se suma al padding de la sección */
+  padding-top: calc(var(--header-h) + var(--section));
+  padding-bottom: var(--section);
+}
+.text {
+  display: flex;
+  flex-direction: column;
+  gap: 2rem;
+}
+.title {
+  font-size: clamp(2.8rem, 1rem + 6vw, 8rem);
+  max-width: 14ch;
+}
+.body {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 2rem;
+  max-width: 44rem;
+}
+.body :global(.lead) {
+  max-width: 40ch;
+}
+
+/* Con imagen: texto a la izquierda, imagen a la derecha */
+.withMedia {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  gap: var(--gutter);
+  align-items: center;
+}
+.withMedia .text {
+  grid-column: 1 / span 6;
+}
+.withMedia .title {
+  font-size: clamp(2.8rem, 1rem + 5vw, 7rem);
+}
+.media {
+  grid-column: 7 / -1;
+  position: relative;
+}
+
+@media (max-width: 899.98px) {
+  .body :global(.btn) {
+    width: 100%;
+    justify-content: center;
+  }
+  .withMedia {
+    min-height: 0;
+    row-gap: 2.5rem;
+  }
+  .withMedia .text,
+  .media {
+    grid-column: 1 / -1;
+  }
+}

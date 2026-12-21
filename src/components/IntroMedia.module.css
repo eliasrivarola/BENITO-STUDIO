@@ -1,0 +1,47 @@
+.fill {
+  position: absolute;
+  inset: 0;
+}
+.fill img {
+  object-fit: cover;
+}
+
+/* Collage: tres obras en fila, sin superponerse; la del medio apenas más baja */
+.collage {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: clamp(0.75rem, 1.5vw, 1.5rem);
+  align-items: start;
+}
+.piece {
+  position: relative;
+  aspect-ratio: 3 / 4;
+  background: var(--c-bone);
+}
+.p1 {
+  margin-top: 12%;
+}
+
+/* Foto grande con etiqueta */
+.photo {
+  position: relative;
+  aspect-ratio: 4 / 5;
+  max-height: 78svh;
+  margin-left: auto;
+  background: var(--c-bone);
+}
+.badge {
+  position: absolute;
+  left: 1rem;
+  bottom: 1rem;
+  z-index: 1;
+  padding: 0.8em 1.2em;
+  background: var(--c-paper);
+  border-radius: 999px;
+}
+
+@media (max-width: 899.98px) {
+  .photo {
+    aspect-ratio: 4 / 3;
+  }
+}
