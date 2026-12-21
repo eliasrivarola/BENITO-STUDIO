@@ -24,7 +24,7 @@ Reglas:
 - **Diferencial:** es arquitecta; piensa cada obra según proporción, escala y luz.
 - **Tono:** cercano, sensible, habla del problema del cliente. Ej.: "Sentís que a tu casa le falta algo y no sabés qué es? (no, no es decoración)". Tuteo/voseo argentino en español.
 - **Contacto:** WhatsApp +54 9 3571 69-0867 (para links: `https://wa.me/5493571690867`) · Mail josefinabenito97@gmail.com · Instagram @benito.estudio
-- **Dominio:** benitostudio.com (dominio final). Usarlo como URL base en metadatos, Open Graph y sitemap, dejándolo en una variable de entorno para poder cambiarlo.
+- **Dominio:** benitoestudio.com (dominio final). Usarlo como URL base en metadatos, Open Graph y sitemap, dejándolo en una variable de entorno para poder cambiarlo.
 
 ## Contexto del negocio
 Información para entender a quién le habla el sitio y qué tiene que lograr. Sirve para decidir textos, secciones y prioridades.
@@ -96,7 +96,7 @@ En pautas anteriores llegaban consultas que solo preguntaban el precio y desapar
 - **Interiorismo:** qué incluye, modalidad (virtual / presencial en Córdoba, ambientes sueltos o casas completas), valor de referencia, proyectos para mostrar y nombre definitivo del servicio.
 - **Exterior:** precios en dólares y logística de envío.
 - **ID del píxel de Meta:** dejar el código preparado, leyendo el ID desde una variable de entorno.
-- **Dominio:** benitostudio.com (dominio final; confirmar que esté comprado y conectado a Vercel).
+- **Dominio:** benitoestudio.com (dominio final; confirmar que esté comprado y conectado a Vercel).
 
 Mientras tanto, usar marcadores entre corchetes como `[A CONFIRMAR]`. Nunca inventar datos, testimonios ni precios.
 
