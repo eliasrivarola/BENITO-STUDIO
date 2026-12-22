@@ -17,6 +17,8 @@ import type { Obra } from "@/data/obras";
 const CARD_H = 2.35;
 const MAX_W = 1.8;
 const GAP = 0.45;
+/** sube el anillo para acercar las obras al título de la sección */
+const LIFT = 0.45;
 
 type CardProps = {
   obra: Obra;
@@ -95,7 +97,7 @@ function Ring({ obras, progress, offset, dragged, scrollTurns, onActive, onSelec
   });
 
   return (
-    <group ref={group} position={[0, 0, -radius]}>
+    <group ref={group} position={[0, LIFT, -radius]}>
       {obras.map((o, i) => (
         <Card key={o.slug} obra={o} angle={i * step} radius={radius} dragged={dragged} onSelect={() => onSelect(i)} />
       ))}

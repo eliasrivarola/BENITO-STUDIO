@@ -40,7 +40,7 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
 
         {/* 2 · Carrusel de obras */}
         <section id="obras" className={styles.section} aria-labelledby="obras-title">
-          <div className="container">
+          <div className={`container ${styles.carouselHead}`}>
             <SectionHead title={t.carrusel.title} id="obras-title" />
           </div>
           <ObrasSection

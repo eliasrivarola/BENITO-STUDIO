@@ -9,3 +9,8 @@
   text-align: center;
   margin-bottom: clamp(2rem, 4vw, 3rem);
 }
+
+/* carrusel: el título queda cerca de las obras */
+.carouselHead > header {
+  margin-bottom: 0;
+}
