@@ -35,7 +35,6 @@ export default function Espacios({ locale, t, tipo }: Props) {
               </div>
             )}
             {!tipo && <span className={`label ${styles.tag}`}>{t.tags[e.tipo]}</span>}
-            {(e.label || obra) && <span className={`label ${styles.vertical}`}>{e.label?.[locale] ?? obra?.titulo}</span>}
             {(obra || e.lugar || e.testimonio) && (
               <figcaption className={styles.caption}>
                 <span className="label muted">{[obra?.titulo, e.lugar].filter(Boolean).join(" — ")}</span>

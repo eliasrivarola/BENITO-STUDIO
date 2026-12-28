@@ -59,13 +59,6 @@
   grid-column: 7 / span 5;
 }
 
-.vertical {
-  position: absolute;
-  top: 0;
-  right: -1.6rem;
-  writing-mode: vertical-rl;
-  color: var(--c-muted);
-}
 .caption {
   display: flex;
   flex-direction: column;
@@ -97,9 +90,5 @@
   .i3 {
     width: 82%;
     justify-self: end;
-  }
-  .vertical {
-    right: auto;
-    left: -1.1rem;
   }
 }
