@@ -15,7 +15,8 @@ type Props = { locale: Locale; t: Dictionary["espacios"]; tipo?: "obra" | "inter
  * las fotos se descubren con una máscara recta.
  */
 export default function Espacios({ locale, t, tipo }: Props) {
-  const items = tipo ? espacios.filter((e) => e.tipo === tipo) : espacios;
+  // solo espacios con foto: nada de lugares reservados en el sitio publicado
+  const items = (tipo ? espacios.filter((e) => e.tipo === tipo) : espacios).filter((e) => e.src);
   return (
     <div className={styles.collage}>
       {items.map((e, i) => {
@@ -35,17 +36,17 @@ export default function Espacios({ locale, t, tipo }: Props) {
             )}
             {!tipo && <span className={`label ${styles.tag}`}>{t.tags[e.tipo]}</span>}
             {(e.label || obra) && <span className={`label ${styles.vertical}`}>{e.label?.[locale] ?? obra?.titulo}</span>}
-            <figcaption className={styles.caption}>
-              <span className="label muted">
-                {obra?.titulo}
-                {obra && " — "}
-                {e.lugar}
-              </span>
-              <blockquote className={`serif ${styles.quote}`}>
-                {e.testimonio ? `“${e.testimonio[locale]}”` : <span className="muted">{t.testimonialPending}</span>}
-                {e.cliente && <footer className="label">{e.cliente}</footer>}
-              </blockquote>
-            </figcaption>
+            {(obra || e.lugar || e.testimonio) && (
+              <figcaption className={styles.caption}>
+                <span className="label muted">{[obra?.titulo, e.lugar].filter(Boolean).join(" — ")}</span>
+                {e.testimonio && (
+                  <blockquote className={`serif ${styles.quote}`}>
+                    “{e.testimonio[locale]}”
+                    {e.cliente && <footer className="label">{e.cliente}</footer>}
+                  </blockquote>
+                )}
+              </figcaption>
+            )}
           </figure>
         );
       })}

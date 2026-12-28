@@ -90,7 +90,6 @@ export default async function ObraPage({ params }: Params) {
           <WhatsAppLink message={`${t.whatsapp.obra} "${obra.titulo}"`} service="arte" source="obra-page" className={`btn ${styles.cta}`}>
             {obra.estado === "disponible" ? t.obras.ask : t.obras.askSimilar}
           </WhatsAppLink>
-          <p className="label muted">{t.encargar.price}</p>
         </aside>
       </div>
 

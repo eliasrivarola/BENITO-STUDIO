@@ -55,7 +55,7 @@ Información para entender a quién le habla el sitio y qué tiene que lograr. S
 
 ### Problema a resolver
 En pautas anteriores llegaban consultas que solo preguntaban el precio y desaparecían. Por eso el sitio debe:
-- Mencionar un precio de referencia ("obras a medida desde $300.000") para filtrar consultas, **solo como una línea dentro de "Cómo encargar"**. No crear una sección propia de precio.
+- Mencionar un precio de referencia ("obras a medida desde $300.000") para filtrar consultas, **solo en las preguntas frecuentes de `/obras`** (no en "Cómo encargar" ni en la página de cada obra). No crear una sección propia de precio.
 - Explicar el proceso de encargo de forma simple y visual, para que la consulta llegue con intención real.
 - Generar confianza con obras instaladas en espacios reales y testimonios.
 
@@ -71,7 +71,7 @@ En pautas anteriores llegaban consultas que solo preguntaban el precio y desapar
 
 **`/obras` (Arte a medida):**
 - Galería por categoría, con estado disponible/vendida.
-- **Cómo encargar tu obra:** los pasos (foto y medidas del espacio → montaje digital → elección → realización → envío), precio de referencia en una línea y botón a WhatsApp.
+- **Cómo encargar tu obra:** los pasos (foto y medidas del espacio → montaje digital → elección → realización → envío), forma de pago y botón a WhatsApp. Sin etiquetas verticales en las fotos de los pasos.
 - **Envíos:** a todo el país, en bastidor, con costo aparte. Los envíos internacionales todavía no se ofrecen.
 
 **`/interiorismo`:**
@@ -98,7 +98,7 @@ En pautas anteriores llegaban consultas que solo preguntaban el precio y desapar
 - **ID del píxel de Meta:** dejar el código preparado, leyendo el ID desde una variable de entorno.
 - **Dominio:** benitoestudio.com (dominio final; confirmar que esté comprado y conectado a Vercel).
 
-Mientras tanto, usar marcadores entre corchetes como `[A CONFIRMAR]`. Nunca inventar datos, testimonios ni precios.
+Mientras tanto, usar marcadores entre corchetes como `[A CONFIRMAR]` solo en el código y los datos: **en el sitio publicado no se muestra ningún "[A CONFIRMAR]"**; si falta un dato, ese texto o bloque no se muestra. Nunca inventar datos, testimonios ni precios.
 
 ## Estética
 - Minimalista, cálida, de galería. Mucho espacio en blanco. Las obras son las protagonistas.

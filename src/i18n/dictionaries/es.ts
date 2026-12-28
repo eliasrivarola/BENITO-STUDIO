@@ -221,7 +221,6 @@ const es = {
     items: [
       { title: "Todo el país", text: "Envío la obra a cualquier lugar de Argentina, montada en bastidor y lista para colgar." },
       { title: "Costo aparte", text: "El envío no está incluido en el precio de la obra: se cotiza según el destino y el tamaño." },
-      { title: "Tiempo y empresa", text: "[A CONFIRMAR]" },
     ],
     note: "",
   },

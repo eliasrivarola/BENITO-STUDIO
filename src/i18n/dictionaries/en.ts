@@ -210,7 +210,6 @@ const en: Dictionary = {
     items: [
       { title: "Nationwide", text: "I ship anywhere in Argentina, mounted on its stretcher and ready to hang." },
       { title: "Cost not included", text: "Shipping isn't included in the price of the piece: it's quoted by destination and size." },
-      { title: "Times and carrier", text: "[TO BE CONFIRMED]" },
     ],
     note: "Outside Argentina? Ask me via WhatsApp or email.",
   },
